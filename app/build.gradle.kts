@@ -5,6 +5,8 @@ plugins {
 }
 
 android {
+    // gemeinsame Teile aller Damm-Apps (Versionen, Update-Zeitfenster, Update von GitHub)
+    sourceSets["main"].java.srcDirs("../core/src-core", "../core/src-compose")
     namespace = "de.oejendorferdamm.dammblitz"
     compileSdk = 34
 

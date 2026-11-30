@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
 
@@ -133,6 +134,7 @@ private fun StartSeite(speicher: Speicher, los: (String, Regeln) -> Unit) {
                 Text("Mengen auf einen Blick erkennen", color = Text2, fontSize = 16.sp)
             }
         }
+        UpdateHinweis()
 
         Kasten("Wer übt?") {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -183,7 +185,7 @@ private fun StartSeite(speicher: Speicher, los: (String, Regeln) -> Unit) {
         }
 
         Bestenliste(ergebnisse, gewaehlt, art(r))
-        Text("DammBlitz ${BuildConfig.VERSION_NAME} · freie Software (GPL) · alles bleibt auf diesem Gerät", color = Text2, fontSize = 12.sp,
+        Text("DammBlitz ${BuildConfig.VERSION_NAME} · freie Software (GPL) · Namen und Ergebnisse bleiben auf diesem Gerät", color = Text2, fontSize = 12.sp,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
     Button({ los(gewaehlt, r) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(68.dp), shape = RoundedCornerShape(22.dp),
@@ -594,5 +596,39 @@ private fun EndeSeite(s: Schirm.Ende, nochmal: () -> Unit, fertig: () -> Unit) {
             OutlinedButton(fertig, Modifier.height(60.dp), shape = RoundedCornerShape(20.dp)) { Text("Fertig", fontSize = 20.sp) }
             Button(nochmal, Modifier.height(60.dp), shape = RoundedCornerShape(20.dp)) { Text("Nochmal", fontSize = 20.sp, fontWeight = FontWeight.Bold) }
         }
+    }
+}
+
+// MARK: Update (gemeinsamer Weg aus damm-core)
+
+private val update = de.oejendorferdamm.core.update.GithubUpdate("DammBlitz")
+
+/** Neue Version auf GitHub? Nur in Pausen, vor 8 und nach 13:30 Uhr gesucht (UpdateZeit) – nie mitten in einer Übung. */
+@Composable
+private fun UpdateHinweis() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var info by remember { mutableStateOf<de.oejendorferdamm.core.update.GithubUpdate.Info?>(null) }
+    var text by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        if (de.oejendorferdamm.core.update.UpdateZeit.erlaubt()) info = update.pruefen()?.takeIf { update.istNeuer(it.version, BuildConfig.VERSION_NAME) }
+    }
+    val i = info ?: return
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Blau.copy(alpha = 0.10f)).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f)) {
+            Text("DammBlitz ${i.version} ist da", fontWeight = FontWeight.Bold, color = Text1)
+            Text(text.ifEmpty { "Antippen lädt und installiert die neue Version." }, color = Text2, fontSize = 13.sp)
+        }
+        Button({
+            scope.launch {
+                val g = de.oejendorferdamm.core.update.GithubUpdate
+                if (!g.darfInstallieren(context)) { g.erlaubnisOeffnen(context); text = "Bitte „Apps installieren“ erlauben, dann noch einmal tippen."; return@launch }
+                text = "Lädt …"
+                runCatching { update.laden(context, i) { p -> text = "Lädt … ${(p * 100).toInt()} %" } }
+                    .onSuccess { g.installieren(context, it); text = "" }
+                    .onFailure { text = it.message ?: "Herunterladen fehlgeschlagen" }
+            }
+        }, colors = ButtonDefaults.buttonColors(containerColor = Blau)) { Text("Installieren") }
     }
 }
