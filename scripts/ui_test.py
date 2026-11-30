@@ -26,9 +26,9 @@ def screenshot(name):
 def alle_knoten():
     for _ in range(4):
         if adb("shell", "uiautomator", "dump", "/data/local/tmp/d.xml").returncode == 0 and \
-                adb("pull", "/data/local/tmp/d.xml", "d.xml").returncode == 0:
+                adb("pull", "/data/local/tmp/d.xml", "/tmp/d.xml").returncode == 0:
             try:
-                return list(ET.parse("d.xml").iter("node"))
+                return list(ET.parse("/tmp/d.xml").iter("node"))
             except ET.ParseError:
                 pass
         time.sleep(1)
@@ -60,6 +60,12 @@ def warte(*namen, sek=12, teil=False):
         time.sleep(0.5)
     print("WARNUNG: kam nicht:", namen, file=sys.stderr)
     return False
+
+
+def start_sicher():
+    """App wieder nach vorn holen, falls ein Schritt danebenging"""
+    adb("shell", "am", "start", "-n", f"{PAKET}/.MainActivity")
+    time.sleep(2)
 
 
 def wisch_hoch():
@@ -102,6 +108,7 @@ screenshot("07-ergebnis.png")
 
 # „Zeig mal!“
 tippe("Fertig"); time.sleep(1.5)
+start_sicher()
 tippe("Zeig mal!"); time.sleep(0.5)
 tippe("Los geht's, Ben!", teil=True)
 warte("Legefeld")
@@ -116,21 +123,24 @@ tippe("Fertig"); time.sleep(0.4)
 screenshot("09-zeig-mal-pruefen.png")
 adb("shell", "input", "keyevent", "KEYCODE_BACK"); time.sleep(1.5)
 
-# Ergänzen im Querformat
+# Ergänzen im Hochformat (das Emulator-Tablet steht quer)
+start_sicher()
 tippe("Wie viele fehlen?"); time.sleep(0.5)
 adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
 adb("shell", "settings", "put", "system", "user_rotation", "1")
 time.sleep(3)
 tippe("Los geht's, Ben!", teil=True)
 time.sleep(1.0)
-screenshot("10-ergaenzen-quer.png")
+screenshot("10-ergaenzen-hochkant.png")
 warte("Wie viele fehlen bis 10?")
-screenshot("11-ergaenzen-frage-quer.png")
+screenshot("11-ergaenzen-frage-hochkant.png")
 adb("shell", "input", "keyevent", "KEYCODE_BACK"); time.sleep(1.5)
 adb("shell", "settings", "put", "system", "user_rotation", "0")
 time.sleep(3)
 
 # Übersicht von Ben
+start_sicher()
+adb("shell", "input", "swipe", "760", "500", "760", "1400", "300")
 tippe("Übersicht von Ben ›"); time.sleep(1.5)
 screenshot("12-uebersicht.png")
 

@@ -123,7 +123,9 @@ private fun StartSeite(speicher: Speicher, los: (String, Regeln) -> Unit) {
     var r by remember { mutableStateOf(speicher.regeln) }
     var ergebnisse by remember { mutableStateOf(speicher.ergebnisse) }
 
-    Column(Spalte.verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    // „Los“ bleibt unten fest stehen – auf Boards und im Querformat sonst erst nach langem Wischen zu sehen
+    Column(Spalte.fillMaxHeight()) {
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Logo()
             Column {
@@ -180,12 +182,14 @@ private fun StartSeite(speicher: Speicher, los: (String, Regeln) -> Unit) {
             Schalter("Ton und Vibration", "Kurzer Ton bei richtig und falsch.", r.ton) { r = r.copy(ton = it) }
         }
 
-        Button({ los(gewaehlt, r) }, Modifier.fillMaxWidth().height(68.dp), shape = RoundedCornerShape(22.dp)) {
-            Text("Los geht's, $gewaehlt!", fontSize = 23.sp, fontWeight = FontWeight.Bold)
-        }
         Bestenliste(ergebnisse, gewaehlt, art(r))
         Text("DammBlitz ${BuildConfig.VERSION_NAME} · freie Software (GPL) · alles bleibt auf diesem Gerät", color = Text2, fontSize = 12.sp,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    }
+    Button({ los(gewaehlt, r) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(68.dp), shape = RoundedCornerShape(22.dp),
+        elevation = ButtonDefaults.buttonElevation(4.dp)) {
+        Text("Los geht's, $gewaehlt!", fontSize = 23.sp, fontWeight = FontWeight.Bold)
+    }
     }
 
     if (neuOffen) NeuerName({ neuOffen = false }) { n ->

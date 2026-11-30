@@ -45,7 +45,7 @@ jobs:
           cp -r screenshots /tmp/bilder
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           if git fetch -q origin bilder; then git checkout -q -B bilder FETCH_HEAD; else git checkout -q --orphan bilder; fi
-          git rm -rqf --ignore-unmatch . ; rm -rf screenshots
+          git rm -rqf --ignore-unmatch . ; git clean -fdxq
           cp /tmp/bilder/* .
           git add -A
           git commit -qm "Screenshots ${GITHUB_SHA::7}" || exit 0
