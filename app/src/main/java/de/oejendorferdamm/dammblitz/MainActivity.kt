@@ -355,6 +355,7 @@ private fun SpielSeite(name: String, r: Regeln, abbrechen: () -> Unit, fertig: (
     DisposableEffect(Unit) { onDispose { ton?.release() } }
 
     val loesung = if (r.uebung == Uebung.ERGAENZEN) r.plaetze - zahl else zahl
+    val hoechsteLoesung = if (r.uebung == Uebung.ERGAENZEN) r.plaetze - 1 else r.grenze
     val richtig = antworten.count { it.second }
 
     fun ende() {
@@ -438,8 +439,8 @@ private fun SpielSeite(name: String, r: Regeln, abbrechen: () -> Unit, fertig: (
                         Ziffernblock(aktiv = phase == Phase.FRAGE, kannOk = eingabe.isNotEmpty(),
                             ziffer = { d ->
                                 eingabe = (eingabe + d).trimStart('0').take(2).ifEmpty { "0" }
-                                // reicht eine Ziffer (Lösungen nur bis 9) oder sind es zwei, gleich prüfen
-                                if (r.grenze < 10 && r.uebung == Uebung.WIE_VIELE || eingabe.length == 2) pruefen(eingabe.toInt())
+                                // gleich prüfen, sobald keine zweite Ziffer mehr passt (bis 10: alles außer „1“)
+                                if (eingabe.length == 2 || eingabe.toInt() * 10 > hoechsteLoesung) pruefen(eingabe.toInt())
                             },
                             weg = { eingabe = eingabe.dropLast(1) }, ok = { eingabe.toIntOrNull()?.let { pruefen(it) } })
                     }
