@@ -41,3 +41,26 @@ class BlitzTest {
         assertEquals(5, Regeln(bis = 5).grenze)
     }
 }
+
+class UebungTest {
+    @Test fun mitwachsen() {
+        assertEquals(800L, Blitz.anpassen(1000, 3, true))
+        assertEquals(1000L, Blitz.anpassen(1000, 2, true))
+        assertEquals(1250L, Blitz.anpassen(1000, 0, false))
+        assertEquals(300L, Blitz.anpassen(300, 3, true))
+        assertEquals(3000L, Blitz.anpassen(3000, 0, false))
+    }
+
+    @Test fun ergaenzenNieVolleZehn() {
+        val r = Regeln(uebung = Uebung.ERGAENZEN, bis = 10)
+        assertEquals(Anordnung.ZEHNERFELD, r.bildArt); assertEquals(9, r.grenze); assertEquals(10, r.plaetze)
+        val z = Regeln(uebung = Uebung.ZEIG_MAL, bis = 20)
+        assertEquals(Anordnung.ZWANZIGERFELD, z.bildArt); assertEquals(20, z.grenze)
+    }
+
+    @Test fun fehlerKommenOefter() {
+        val z = Random(3)
+        val n = (1..3000).count { Blitz.naechste(10, null, z, mapOf(7 to 3)) == 7 }
+        assertTrue("7 sollte deutlich öfter kommen: $n", n > 3000 / 10 * 2)
+    }
+}

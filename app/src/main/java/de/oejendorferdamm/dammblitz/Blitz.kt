@@ -80,15 +80,35 @@ object Blitz {
         Anordnung.GESTREUT -> gestreut(n, zufall)
     }
 
-    /** Nächste Zahl: 1 … [bis], nie zweimal dieselbe hintereinander */
-    fun naechste(bis: Int, vorher: Int?, zufall: Random = Random.Default): Int {
+    /** Nächste Zahl: 1 … [bis], nie zweimal dieselbe hintereinander; Zahlen mit Fehlern in [fehler] kommen öfter */
+    fun naechste(bis: Int, vorher: Int?, zufall: Random = Random.Default, fehler: Map<Int, Int> = emptyMap()): Int {
         val moeglich = (1..bis).filter { it != vorher }.ifEmpty { listOf(1) }
-        return moeglich[zufall.nextInt(moeglich.size)]
+        val gewicht = moeglich.map { 1 + 2 * (fehler[it] ?: 0).coerceAtMost(3) }
+        var w = zufall.nextInt(gewicht.sum())
+        for ((i, g) in gewicht.withIndex()) { if (w < g) return moeglich[i]; w -= g }
+        return moeglich.last()
     }
+
+    /** Mitwachsen: nach drei richtigen in Folge kürzer zeigen, nach einem Fehler wieder länger (0,3–3 s) */
+    fun anpassen(zeigenMs: Long, serie: Int, richtig: Boolean): Long = when {
+        !richtig -> (zeigenMs * 1.25).toLong()
+        serie > 0 && serie % 3 == 0 -> (zeigenMs * 0.8).toLong()
+        else -> zeigenMs
+    }.coerceIn(300, 3000) / 50 * 50
+
+    /** Für „Zeig mal!“ und „Ergänzen“ braucht es ein Feld mit Plätzen */
+    fun feldFuer(bis: Int) = if (bis <= 10) Anordnung.ZEHNERFELD else Anordnung.ZWANZIGERFELD
+}
+
+enum class Uebung(val titel: String, val text: String) {
+    WIE_VIELE("Wie viele?", "Punkte blitzen kurz auf – wie viele waren es?"),
+    ZEIG_MAL("Zeig mal!", "Eine Zahl erscheint – lege so viele Punkte ins Feld."),
+    ERGAENZEN("Wie viele fehlen?", "Wie viele Punkte fehlen, bis das Feld voll ist?"),
 }
 
 /** Einstellungen einer Runde */
 data class Regeln(
+    val uebung: Uebung = Uebung.WIE_VIELE,
     val anordnung: Anordnung = Anordnung.ZEHNERFELD,
     val bis: Int = 10,
     /** Wie lange die Punkte zu sehen sind */
@@ -97,8 +117,15 @@ data class Regeln(
     val aufgaben: Int = 10,
     val aufZeit: Boolean = false,
     val sekunden: Int = 60,
+    /** Anzeigezeit passt sich an */
+    val mitwachsen: Boolean = false,
+    val ton: Boolean = true,
 ) {
-    val grenze get() = minOf(bis, anordnung.hoechstens)
+    /** Die Anordnung, die wirklich gezeigt wird (Zeig mal / Ergänzen brauchen ein Feld) */
+    val bildArt get() = if (uebung == Uebung.WIE_VIELE) anordnung else Blitz.feldFuer(bis)
+    val grenze get() = minOf(bis, bildArt.hoechstens) - if (uebung == Uebung.ERGAENZEN) 1 else 0
+    /** Plätze im Feld (für Ergänzen) */
+    val plaetze get() = if (bildArt == Anordnung.ZEHNERFELD) 10 else 20
 }
 
 /** Ein Ergebnis für die Bestenliste */
