@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.oejendorferdamm.dammblitz.BlitzTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T08:05:37" hostname="runnervm3lb7s" time="0.055">
+  <properties/>
+  <testcase name="zehnerfeldKraftDerFuenf" classname="de.oejendorferdamm.dammblitz.BlitzTest" time="0.03"/>
+  <testcase name="grenze" classname="de.oejendorferdamm.dammblitz.BlitzTest" time="0.001"/>
+  <testcase name="zwanzigerfeld" classname="de.oejendorferdamm.dammblitz.BlitzTest" time="0.001"/>
+  <testcase name="nieZweimalDieselbe" classname="de.oejendorferdamm.dammblitz.BlitzTest" time="0.006"/>
+  <testcase name="alleAnordnungenZeigenDieZahl" classname="de.oejendorferdamm.dammblitz.BlitzTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

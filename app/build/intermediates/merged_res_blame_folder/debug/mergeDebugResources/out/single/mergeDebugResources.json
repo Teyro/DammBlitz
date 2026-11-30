@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "de.oejendorferdamm.dammblitz.app-debug-41:/drawable_ic_vordergrund.xml.flat",
+        "source": "de.oejendorferdamm.dammblitz.app-main-43:/drawable/ic_vordergrund.xml"
+    },
+    {
+        "merged": "de.oejendorferdamm.dammblitz.app-debug-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "de.oejendorferdamm.dammblitz.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]
