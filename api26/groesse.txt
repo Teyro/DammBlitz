@@ -1,0 +1,2 @@
+1.13 MB app/build/outputs/apk/pruefung/app-pruefung.apk
+1.12 MB app/build/outputs/apk/release/app-release-unsigned.apk
