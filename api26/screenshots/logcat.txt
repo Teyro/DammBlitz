@@ -1,18 +1,18 @@
 --------- beginning of main
+12-13 16:02:13.249  1651  1666 E memtrack: Couldn't load memtrack module
 --------- beginning of system
-12-04 10:18:31.305  1399  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-04 10:18:35.602  1632  1649 E memtrack: Couldn't load memtrack module
-12-04 10:18:43.839  1399  2043 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-04 10:18:45.613  1632  1649 E memtrack: Couldn't load memtrack module
-12-04 10:18:45.730  1399  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-04 10:18:51.568  1632  1649 E memtrack: Couldn't load memtrack module
-12-04 10:18:51.623  1632  1649 E memtrack: Couldn't load memtrack module
-12-04 10:18:51.649  1632  1649 E memtrack: Couldn't load memtrack module
-12-04 10:18:51.666  1632  1649 E memtrack: Couldn't load memtrack module
-12-04 10:18:56.868  1399  1972 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-04 10:18:58.259  1399  1972 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-04 10:19:00.709  1399  1427 E SurfaceFlinger: Failed to find layer (BlackSurface#0) in layer parent (no-parent).
-12-04 10:19:00.709  1399  2043 E SurfaceFlinger: Failed to find layer (BlackSurface#1) in layer parent (no-parent).
-12-04 10:19:00.710  1399  1427 E SurfaceFlinger: Failed to find layer (BlackSurface#2) in layer parent (no-parent).
-12-04 10:19:00.710  1399  1427 E SurfaceFlinger: Failed to find layer (BlackSurface#3) in layer parent (no-parent).
-12-04 10:19:08.785  1399  1424 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-13 16:02:16.586  1400  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-13 16:02:22.379  1651  1666 E memtrack: Couldn't load memtrack module
+12-13 16:02:23.483  1651  1666 E memtrack: Couldn't load memtrack module
+12-13 16:02:23.635  1651  1666 E memtrack: Couldn't load memtrack module
+12-13 16:02:28.868  1400  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-13 16:02:29.467  1651  1666 E memtrack: Couldn't load memtrack module
+12-13 16:02:30.733  1400  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-13 16:02:36.387  1651  1666 E memtrack: Couldn't load memtrack module
+12-13 16:02:41.601  1400  1425 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-13 16:02:42.929  1400  2028 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-13 16:02:45.158  1400  1723 E SurfaceFlinger: Failed to find layer (BlackSurface#0) in layer parent (no-parent).
+12-13 16:02:45.158  1400  2008 E SurfaceFlinger: Failed to find layer (BlackSurface#1) in layer parent (no-parent).
+12-13 16:02:45.158  1400  1425 E SurfaceFlinger: Failed to find layer (BlackSurface#2) in layer parent (no-parent).
+12-13 16:02:45.158  1400  1425 E SurfaceFlinger: Failed to find layer (BlackSurface#3) in layer parent (no-parent).
+12-13 16:02:53.161  1400  2028 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
