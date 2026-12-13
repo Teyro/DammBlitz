@@ -8,6 +8,11 @@ import org.json.JSONObject
 class Speicher(context: Context) {
     private val p = context.getSharedPreferences("dammblitz", Context.MODE_PRIVATE)
 
+    /** Selbst nach Updates suchen (sonst kümmert sich der DammLauncher) */
+    var autoUpdate: Boolean
+        get() = p.getBoolean("autoUpdate", false)
+        set(v) = p.edit().putBoolean("autoUpdate", v).apply()
+
     var namen: List<String>
         get() = p.getString("namen", null)?.let { s -> JSONArray(s).let { a -> List(a.length()) { a.getString(it) } } } ?: emptyList()
         set(v) = p.edit().putString("namen", JSONArray(v).toString()).apply()

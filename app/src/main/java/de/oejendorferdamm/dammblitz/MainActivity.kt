@@ -134,7 +134,8 @@ private fun StartSeite(speicher: Speicher, los: (String, Regeln) -> Unit) {
                 Text("Mengen auf einen Blick erkennen", color = Text2, fontSize = 16.sp)
             }
         }
-        UpdateHinweis()
+        var autoUpdate by remember { mutableStateOf(speicher.autoUpdate) }
+        if (autoUpdate) UpdateHinweis()
 
         Kasten("Wer übt?") {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -185,6 +186,13 @@ private fun StartSeite(speicher: Speicher, los: (String, Regeln) -> Unit) {
         }
 
         Bestenliste(ergebnisse, gewaehlt, art(r))
+        // einheitlicher Update-Bereich aller Damm-Apps (damm-core) – normalerweise kümmert sich der DammLauncher
+        Kasten("Updates") {
+            de.oejendorferdamm.core.m3.EinstellungenThema {
+                de.oejendorferdamm.core.update.UpdateBereich(app = "DammBlitz", version = BuildConfig.VERSION_NAME, quelle = update,
+                    autoUpdate = autoUpdate, onAutoUpdate = { autoUpdate = it; speicher.autoUpdate = it })
+            }
+        }
         Text("DammBlitz ${BuildConfig.VERSION_NAME} · freie Software (GPL) · Namen und Ergebnisse bleiben auf diesem Gerät", color = Text2, fontSize = 12.sp,
             modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
