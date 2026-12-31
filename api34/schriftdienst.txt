@@ -1,0 +1,8 @@
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +1s364ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +2s797ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +2s80ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +3s514ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +4s244ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +4s961ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +5s678ms
+SCHRIFTDIENST       -> 7153:de.oejendorferdamm.dammblitz/u0a192 s0/2 u1/3 +643ms
